@@ -4,6 +4,12 @@ services:
   # Kbot
   kbot:
     image: denvasyliev/kbot:v1.0.0-otel
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: localhost:24224
+        fluentd-async: "true"
+        tag: kbot
     environment:
       - METRICS_HOST=collector:4317
       - TELE_TOKEN=${TELE_TOKEN}
@@ -40,6 +46,7 @@ services:
       - /sys:/host/sys
     ports:
       - "3001:3001"
+      - "24224:24224"
 
   # Loki
   loki:

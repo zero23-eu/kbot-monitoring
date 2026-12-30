@@ -5,6 +5,16 @@ receivers:
       http:
         endpoint: "0.0.0.0:3030"
 
+processors:
+  attributes/loki:
+    actions:
+      - key: job
+        value: kbot
+        action: insert
+      - key: loki.attribute.labels
+        value: job
+        action: insert
+
 exporters:
   logging:
   loki:
@@ -16,6 +26,7 @@ service:
   pipelines:
     logs:
       receivers: [otlp]
+      processors: [attributes/loki]
       exporters: [loki]
     traces:
       receivers: [otlp]

@@ -8,6 +8,9 @@
     {"id": 1, "type": "timeseries", "title": "Targets up", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
      "datasource": {"type": "prometheus", "uid": "prometheus"},
      "targets": [{"expr": "up", "legendFormat": "{{job}}", "refId": "A"}]},
+    {"id": 3, "type": "timeseries", "title": "Kbot metrics (OTel)", "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"expr": "kbot_light_signal_red_total", "legendFormat": "{{__name__}}", "refId": "A"}]},
     {"id": 2, "type": "logs", "title": "Container logs (Loki)", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
      "datasource": {"type": "loki", "uid": "loki"},
      "targets": [{"expr": "{job=~\".+\"}", "refId": "A"}]}
