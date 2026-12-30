@@ -1,0 +1,15 @@
+{
+  "title": "Kbot Overview",
+  "uid": "kbot-overview",
+  "schemaVersion": 38,
+  "refresh": "10s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "Targets up", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"expr": "up", "legendFormat": "{{job}}", "refId": "A"}]},
+    {"id": 2, "type": "logs", "title": "Container logs (Loki)", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+     "datasource": {"type": "loki", "uid": "loki"},
+     "targets": [{"expr": "{job=~\".+\"}", "refId": "A"}]}
+  ]
+}
